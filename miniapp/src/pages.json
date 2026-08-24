@@ -1,0 +1,59 @@
+{
+  "pages": [
+    {
+      "path": "pages/index/index",
+      "style": {
+        "navigationBarTitleText": "智能如厕助手",
+        "enablePullDownRefresh": true
+      }
+    },
+    {
+      "path": "pages/history/history",
+      "style": {
+        "navigationBarTitleText": "如厕健康日记",
+        "enablePullDownRefresh": true
+      }
+    },
+    {
+      "path": "pages/stats/stats",
+      "style": {
+        "navigationBarTitleText": "健康分析周报"
+      }
+    },
+    {
+      "path": "pages/device/device",
+      "style": {
+        "navigationBarTitleText": "设备与算法设置"
+      }
+    }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "white",
+    "navigationBarBackgroundColor": "#0f172a",
+    "backgroundColor": "#020617"
+  },
+  "tabBar": {
+    "color": "#94a3b8",
+    "selectedColor": "#10b981",
+    "backgroundColor": "#0f172a",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "实时"
+      },
+      {
+        "pagePath": "pages/history/history",
+        "text": "日记"
+      },
+      {
+        "pagePath": "pages/stats/stats",
+        "text": "分析"
+      },
+      {
+        "pagePath": "pages/device/device",
+        "text": "设置"
+      }
+    ]
+  }
+}

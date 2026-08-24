@@ -1,0 +1,31 @@
+server:
+  port: 8080
+  mode: debug
+
+database:
+  host: "127.0.0.1"
+  port: 5432
+  user: "iot_user"
+  password: "iot_password_123"
+  dbname: "iot_hub"
+  sslmode: "disable"
+
+redis:
+  host: "127.0.0.1"
+  port: 6379
+  password: "iot_redis_123"
+  db: 0
+
+mqtt:
+  broker: "tcp://127.0.0.1:1883"
+  client_id: "iot_backend_server"
+  username: ""
+  password: ""
+  topic_sub: "iot/+/+/up/#"
+
+algorithm:
+  glance_max_seconds: 15       # 小于 15 秒判定为路过/误触 (不计入如厕)
+  pee_max_seconds: 150         # 15 秒 ~ 150 秒 (2.5分钟) 判定为小便
+  alert_timeout_seconds: 1800  # 超过 30 分钟触发超时告警
+  debounce_leave_seconds: 5    # 离开后 5 秒内再次有人则视为同一会话(防抖)
+  debounce_enter_seconds: 3    # 进入需持续 3 秒才确认为有效占用

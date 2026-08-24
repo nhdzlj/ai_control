@@ -1,0 +1,29 @@
+{
+  "name": "如厕健康助手",
+  "appid": "__UNI__IOT_TOILET",
+  "description": "基于ESP32与物模型的家庭如厕健康监测小程序",
+  "versionName": "1.0.0",
+  "versionCode": "100",
+  "transformPx": false,
+  "app-plus": {
+    "usingComponents": true,
+    "nvueCompiler": "uni-app"
+  },
+  "quickapp": {},
+  "mp-weixin": {
+    "appid": "",
+    "setting": {
+      "urlCheck": false,
+      "es6": true,
+      "postcss": true,
+      "minified": true
+    },
+    "usingComponents": true
+  },
+  "h5": {
+    "title": "如厕健康助手 - IoT-Hub",
+    "router": {
+      "mode": "hash"
+    }
+  }
+}
