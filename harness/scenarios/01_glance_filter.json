@@ -1,0 +1,24 @@
+{
+  "id": "01_glance_filter",
+  "name": "路过/误触防抖过滤测试",
+  "description": "模拟人体进入马桶感应区仅 2 秒后离开，验证系统识别为 GLANCE 且不增加如厕记录",
+  "device_id": "toilet_sensor_01",
+  "events": [
+    {
+      "offset_ms": 0,
+      "type": "property",
+      "payload": { "presence": true, "power_source": "usb", "battery_pct": 100 }
+    },
+    {
+      "offset_ms": 2000,
+      "type": "property",
+      "payload": { "presence": false, "power_source": "usb", "battery_pct": 100 }
+    }
+  ],
+  "expected": {
+    "is_occupied_final": false,
+    "should_create_toilet_record": false,
+    "expected_toilet_type": "glance",
+    "description": "有效时间小于15秒，属于误触/路过，不应产生正式排便记录"
+  }
+}

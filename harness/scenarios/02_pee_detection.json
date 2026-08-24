@@ -1,0 +1,26 @@
+{
+  "id": "02_pee_detection",
+  "name": "正常小便时序识别测试",
+  "description": "模拟人体进入马桶感应区并持续占用 45 秒后离开，验证系统精准识别为 PEE（小便）并生成健康流水",
+  "device_id": "toilet_sensor_01",
+  "events": [
+    {
+      "offset_ms": 0,
+      "type": "property",
+      "payload": { "presence": true, "power_source": "usb", "battery_pct": 98 }
+    },
+    {
+      "offset_ms": 45000,
+      "type": "property",
+      "payload": { "presence": false, "power_source": "usb", "battery_pct": 98 }
+    }
+  ],
+  "expected": {
+    "is_occupied_final": false,
+    "should_create_toilet_record": true,
+    "expected_toilet_type": "pee",
+    "min_duration_seconds": 35,
+    "max_duration_seconds": 50,
+    "description": "有效占用时间在 15s~150s 之间，判定为小便"
+  }
+}

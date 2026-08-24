@@ -1,0 +1,26 @@
+{
+  "id": "03_poop_detection",
+  "name": "正常排便(大便)时序识别测试",
+  "description": "模拟人体进入马桶感应区并持续占用 300 秒(5分钟)后离开，验证系统精准识别为 POOP（大便）",
+  "device_id": "toilet_sensor_01",
+  "events": [
+    {
+      "offset_ms": 0,
+      "type": "property",
+      "payload": { "presence": true, "power_source": "battery", "battery_pct": 85 }
+    },
+    {
+      "offset_ms": 300000,
+      "type": "property",
+      "payload": { "presence": false, "power_source": "battery", "battery_pct": 85 }
+    }
+  ],
+  "expected": {
+    "is_occupied_final": false,
+    "should_create_toilet_record": true,
+    "expected_toilet_type": "poop",
+    "min_duration_seconds": 280,
+    "max_duration_seconds": 320,
+    "description": "有效占用时间超过 150 秒，判定为大便"
+  }
+}

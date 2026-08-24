@@ -1,0 +1,18 @@
+{
+  "id": "06_ws_broadcast",
+  "name": "WebSocket 实时占用推流广播测试",
+  "description": "模拟传感器触发有人占用，验证 /ws/v1/live 长连接秒级推送到前端",
+  "device_id": "toilet_sensor_01",
+  "events": [
+    {
+      "offset_ms": 0,
+      "type": "property",
+      "payload": { "presence": true, "power_source": "usb", "battery_pct": 100 }
+    }
+  ],
+  "expected": {
+    "is_occupied_final": true,
+    "ws_message_type": "status_update",
+    "description": "前端 WebSocket 接收到 is_occupied: true 的实时状态广播"
+  }
+}

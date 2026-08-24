@@ -1,0 +1,20 @@
+{
+  "id": "05_battery_alert",
+  "name": "设备低电量告警与属性同步测试",
+  "description": "模拟传感器由 USB 拔出切换至纯锂电池供电，且电量由 80% 降至 8%，验证系统正确更新设备元数据与告警状态",
+  "device_id": "toilet_sensor_01",
+  "events": [
+    {
+      "offset_ms": 0,
+      "type": "property",
+      "payload": { "presence": false, "power_source": "battery", "battery_pct": 8, "rssi": -72 }
+    }
+  ],
+  "expected": {
+    "is_occupied_final": false,
+    "expected_power_source": "battery",
+    "expected_battery_pct": 8,
+    "is_low_battery": true,
+    "description": "电量小于等于 15% 且为电池供电，触发低电量标识"
+  }
+}
